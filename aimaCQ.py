@@ -1227,57 +1227,78 @@ QC_CONFIGS = {
         "Courant de fuite patient": {"limit": "< 100 μA (0.100 mA)", "unit": "mA", "type": "leakage"},
     }
 },
-    "Échographe" : {
-    # Informations Générales
+   "Échographe" : {
         "NAME": "Échographe (Système d'Imagerie Ultrasonore)",
-        "TSE_REQUIRED": True, # Test de Sécurité Électrique requis
+        "TSE_REQUIRED": True,
         "FABRICANT_LIST": [
             "GE Healthcare",
             "Philips Healthcare",
             "Siemens Healthineers",
             "Mindray",
+            "Samsung / Medison",
+            "Sonoscape",
             "Autres"
         ],
-        
-        # 1. Tests de Performance (Pas de mesure quantitative standard sans fantôme)
-        "PERFORMANCE_CHECKS": {}, # Les contrôles de performance sont qualitatifs (voir SPECIFIC_CHECKS)
-        
-        # 2. Tests Spécifiques (Contrôle de Fonctionnement, Image et Sécurité Interne)
-        "SPECIFIC_CHECKS": {
-            
-            # Contrôles de Fonctionnement
-            "Autotest de l'appareil au démarrage": "Bon fonctionnement (Bon/Moyen/Echoué/NT)",
-            "Controle de la trackball / souris et clavier": "Fonctionnel (Bon/Moyen/Echoué/NT)",
-            "Controle mécanique des sondes et des connecteurs (absence de fissures/défauts sur les câbles)": "Intégrité physique et électrique (Bon/Moyen/Echoué/NT)",
-            "Fonctionnement du TGC (Time Gain Compensation)": "Contrôle de l'image dû à la TGC (Ok/Echoué/NT)",
-            "Fonctionnement des modes BM et Doppler (Couleur, Pulsé, etc.)": "Fonctionnel (Ok/Echoué/NT)",
-            "Fonctionnement du reprographe (Imprimante)": "Fonctionnel (Bon/Moyen/Echoué/NT)",
-            "Controle des alarmes (système, sondes)": "Alarmes fonctionnelles (Ok/Echoué/NA/NT)",
-            
-            # Qualité d'image (Nécessite l'utilisation d'un fantôme de test ou d'une procédure de référence)
-            "Contrôle du moniteur (échelle de gris, géométrie, contraste, luminosité, rétroéclairage)": "Affichage optimal (Bon/Moyen/Echoué/NT)",
-            "Controle de la Zone Morte (proche de la sonde)": "Qualité de l'image immédiate (Bon/Moyen/Echoué/NT)",
-            "Controle de la Profondeur d'exploration": "Capacité à atteindre la profondeur maximale (Bon/Moyen/Echoué/NT)",
-            "Controle de la Résolution Axiale et Latérale": "Qualité de détail et de séparation des échos (Bon/Moyen/Echoué/NT)",
-            "Controle de la Résolution en Contraste": "Capacité à différencier les tissus (Bon/Moyen/Echoué/NT)",
+
+        # 1. Tests de Performance (Utilisés avec fantôme / mire ; optionnels si contrôle purement visuel/clinique)
+        "PERFORMANCE_CHECKS": {
+            "Précision Distance Verticale / Profondeur (50 mm)": {
+                "injected": 50.0,
+                "tolerance": 2.0,
+                "unit": "mm",
+                "type": "absolute",
+                "consigne": "50.0 mm ± 2.0 mm (sur fantôme)"
+            },
+            "Précision Distance Verticale / Profondeur (100 mm)": {
+                "injected": 100.0,
+                "tolerance": 3.0,
+                "unit": "mm",
+                "type": "absolute",
+                "consigne": "100.0 mm ± 3.0 mm (sur fantôme)"
+            },
+            "Précision Distance Horizontale / Latérale (50 mm)": {
+                "injected": 50.0,
+                "tolerance": 2.5,
+                "unit": "mm",
+                "type": "absolute",
+                "consigne": "50.0 mm ± 2.5 mm (sur fantôme)"
+            },
         },
-        
-        # 3. Contrôles Visuels (État Général et Accessoires)
+
+        # 2. Tests Spécifiques (Fonctionnement, Sondes, Qualité d'Image & Sécurité Interne)
+        "SPECIFIC_CHECKS": {
+            "Autotest de l'appareil au démarrage": "Bon fonctionnement (Bon/Moyen/Echoué/NT)",
+            "Fonctionnement sur batterie / autonomie (si applicable)": "Fonctionnel / Maintien de charge (Ok/Echoué/NA/NT)",
+            "Contrôle du trackball / pavé tactile / clavier": "Fonctionnel (Bon/Moyen/Echoué/NT)",
+            "Contrôle des connecteurs de sondes et verrouillage mécanique": "Connexion franche, broches intactes (Ok/Echoué/NT)",
+            "Intégrité des sondes (câble, gaine, lentille acoustique / membrane)": "Absence de coupure, pincement, décollement ou bulle (Ok/Echoué/NT)",
+            "Uniformité d'image par sonde (absence de zones sombres / éléments manquants)": "Image homogène sur toute la largeur/secteur (Ok/Echoué/NT)",
+            "Fonctionnement du TGC (Time Gain Compensation)": "Compensation progressive sur la profondeur (Ok/Echoué/NT)",
+            "Fonctionnement des modes B, M et Doppler (Couleur / Pulsé / PW)": "Modes et échelles cohérents (Ok/Echoué/NT)",
+            "Affichage des indices acoustiques (MI / TI) et précision des mesures (calipers)": "Affichage et mesures cohérents (Ok/Echoué/NT)",
+            "Gel d'image (Freeze), enregistrement / export et reprographe": "Sauvegarde et impression fonctionnelles (Ok/Echoué/NA/NT)",
+            "Contrôle des alarmes (système, température, sonde)": "Alarmes fonctionnelles (Ok/Echoué/NA/NT)",
+            "Contrôle du moniteur (échelle de gris, géométrie, contraste, luminosité)": "Affichage net et contrasté (Ok/Moyen/Echoué/NT)",
+            "Contrôle de la Zone Morte": "Visualisation correcte près de la surface (Ok/Moyen/Echoué/NT)",
+            "Contrôle de la Profondeur d'exploration": "Profondeur nominale atteinte avec signal exploitable (Ok/Moyen/Echoué/NT)",
+            "Contrôle de la Résolution Axiale et Latérale": "Bonne discrimination des structures (Ok/Moyen/Echoué/NT)",
+            "Contrôle de la Résolution en Contraste": "Différenciation nette des niveaux de gris (Ok/Moyen/Echoué/NT)",
+        },
+
+        # 3. Contrôles Visuels
         "VISUAL_CHECKS": [
-            "État de propreté de l'appareil et du ventilateur d’alimentation",
-            "Présence de tous les accessoires (sondes, cordon d’alimentation, gel...)",
-            "Vérification de la lisibilité et visibilité des voyants et affichages",
-            "Fonctionnalité des roulettes et des freins (si chariot)",
-            "Fonctionnalité du bras de support des sondes/moniteur",
-            "État général de l'appareil",
+            "État de propreté de l'appareil, du clavier et des grilles/ventilateurs de refroidissement",
+            "Présence et état des accessoires (sondes, supports sondes, cordon secteur, gel)",
+            "Lisibilité de l'écran, des voyants et des étiquettes signalétiques",
+            "Fonctionnalité des roulettes, freins et ergonomie du bras/chariot (si applicable)",
+            "État général du châssis (absence de chocs, fissures ou jeu anormal)",
         ],
-        
-        # 4. Tests de Sécurité Électrique (Basse Fréquence)
+
+        # 4. Tests de Sécurité Électrique (IEC 62353)
         "SECURITY_CHECKS": {
-            "Résistance de terre": {"limit": "< 0.300 Ω", "unit": "Ω", "type": "resistance"}, 
+            "Résistance de terre": {"limit": "< 0.300 Ω", "unit": "Ω", "type": "resistance"},
             "Courant de fuite châssis": {"limit": "< 500 μA (0.500 mA)", "unit": "mA", "type": "leakage"},
-            # Les sondes sont des parties appliquées (Type BF)
-            "Courant de fuite patient": {"limit": "< 100 μA (0.100 mA)", "unit": "mA", "type": "leakage"}, 
+            "Courant de fuite patient": {"limit": "< 100 μA (0.100 mA)", "unit": "mA", "type": "leakage"},
         }
     },
     "Garrot Pneumatique" : {
